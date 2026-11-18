@@ -845,6 +845,103 @@
 
     /* Iconos SVG */
     .icon { display: inline-block; vertical-align: middle; fill: currentColor; }
+    
+    /* widget youtube*/
+  Producción de dis…
+Anuncios
+Actividad 13 widget…
+
+
+Todo
+Buscar entradas o autor...
+Primero los más antiguos
+
+Jorge Alberto Mena Riezco
+AutorProfesor
+Creado 18 de nov 13:53
+| Publicado 18 de nov 13:53
+
+
+Actividad 13 widget de youtube
+Copia y pega esto en tu HTM:
+
+<style>
+  .yt-widget-container {
+    max-width: 850px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    background: #181818;
+    padding: 15px;
+    border-radius: 12px;
+    color: #ffffff;
+  }
+
+  /* Reproductor principal responsivo (16:9) */
+  .yt-main-player {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  .yt-main-player iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Cuadrícula de los 5 videos */
+  .yt-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .yt-thumb-item {
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+    background: #252525;
+  }
+
+  .yt-thumb-item:hover {
+    transform: translateY(-3px);
+  }
+
+  .yt-thumb-item.active {
+    border-color: #ff0000;
+  }
+
+  .yt-thumb-item img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .yt-thumb-title {
+    font-size: 12px;
+    padding: 6px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Ajuste para celulares */
+  @media (max-width: 600px) {
+    .yt-thumbnails {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }   
   </style>
 </head>
 <body>
@@ -1220,6 +1317,45 @@
       </div>
     </section>
 
+<div class="yt-widget-container">
+  <!-- Video Principal (Reemplaza ID_VIDEO_1) -->
+  <div class="yt-main-player">
+    <iframe id="yt-active-frame" 
+            src="https://youtube.com" 
+            title="Reproductor de YouTube" 
+            allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Lista de 5 videos -->
+  <div class="yt-thumbnails">
+    <div class="yt-thumb-item active" onclick="cambiarVideo('ID_VIDEO_1', this)">
+      <img src="https://youtube.com" alt="Video 1">
+      <p class="yt-thumb-title">Título del Video 1</p>
+    </div>
+
+    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_2', this)">
+      <img src="https://youtube.com" alt="Video 2">
+      <p class="yt-thumb-title">Título del Video 2</p>
+    </div>
+
+    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_3', this)">
+      <img src="https://youtube.com" alt="Video 3">
+      <p class="yt-thumb-title">Título del Video 3</p>
+    </div>
+
+    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_4', this)">
+      <img src="https://youtube.com" alt="Video 4">
+      <p class="yt-thumb-title">Título del Video 4</p>
+    </div>
+
+    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_5', this)">
+      <img src="https://youtube.com" alt="Video 5">
+      <p class="yt-thumb-title">Título del Video 5</p>
+    </div>
+  </div>
+</div>
+    
     <!-- FOOTER -->
     <footer class="footer">
       <div class="container">
