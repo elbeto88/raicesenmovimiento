@@ -3532,6 +3532,98 @@
       document.body.style.overflow = '';
       setTimeout(() => { activeId = null; paintMap(); paintLabels(); refreshLegend(); }, 200);
     }
+  /* ============================================================
+     WIDGET YOUTUBE — Carga diferida al hacer clic
+     ============================================================ */
+  (function () {
+    const widget = document.getElementById('ytWidgetVeracruz');
+    if (!widget) return;
+
+    const mainPlayer = widget.querySelector('#ytMainPlayer');
+    const mainPoster = widget.querySelector('#ytMainPoster');
+    const videoInfoTitle = widget.querySelector('#ytVideoInfoTitle');
+    const thumbnails = widget.querySelectorAll('.yt-thumb-item');
+
+    let currentVideoId = null;
+
+    // Inserta el iframe de YouTube solo cuando se solicita
+    function loadMainVideo(videoId) {
+      if (!videoId || currentVideoId === videoId) return;
+
+      mainPlayer.classList.add('loading');
+
+      // Limpia el iframe anterior si existía
+      const oldIframe = mainPlayer.querySelector('iframe');
+      if (oldIframe) oldIframe.remove();
+
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+      iframe.title = 'Reproductor de video: bailes típicos de Veracruz';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+
+      iframe.addEventListener('load', function () {
+        mainPlayer.classList.remove('loading');
+      });
+
+      mainPlayer.appendChild(iframe);
+      mainPoster.style.display = 'none';
+      currentVideoId = videoId;
+    }
+
+    // Actualiza la portada y el título visible con el video seleccionado
+    function updatePoster(videoId, title) {
+      const thumbUrl = 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
+      mainPoster.style.backgroundImage = 'url("' + thumbUrl + '")';
+      mainPoster.setAttribute('aria-label', 'Reproducir: ' + title);
+      if (videoInfoTitle) videoInfoTitle.textContent = title;
+    }
+
+    // Activa una miniatura: marca activa, actualiza portada y carga el video
+    function activateThumb(thumb) {
+      thumbnails.forEach(function (t) { t.classList.remove('active'); });
+      thumb.classList.add('active');
+
+      const videoId = thumb.getAttribute('data-video-id');
+      const title = thumb.getAttribute('data-title');
+      updatePoster(videoId, title);
+      loadMainVideo(videoId);
+    }
+
+    // Clic en cada miniatura
+    thumbnails.forEach(function (thumb) {
+      thumb.addEventListener('click', function () { activateThumb(thumb); });
+    });
+
+    // Clic directo en el reproductor principal (si aún no hay video cargado)
+    mainPlayer.addEventListener('click', function () {
+      if (!currentVideoId) {
+        const firstThumb = thumbnails[0];
+        if (firstThumb) activateThumb(firstThumb);
+      }
+    });
+
+    // Accesibilidad: activar con Enter o Space
+    mainPlayer.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (!currentVideoId) {
+          const firstThumb = thumbnails[0];
+          if (firstThumb) activateThumb(firstThumb);
+        }
+      }
+    });
+
+    // Inicializa la portada con la primera miniatura, SIN cargar el iframe todavía
+    if (thumbnails.length > 0) {
+      const first = thumbnails[0];
+      const firstId = first.getAttribute('data-video-id');
+      const firstTitle = first.getAttribute('data-title');
+      updatePoster(firstId, firstTitle);
+      first.classList.add('active');
+    }
+  })();
   </script>
 </body>
 </html>
