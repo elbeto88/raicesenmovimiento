@@ -847,43 +847,27 @@
     .icon { display: inline-block; vertical-align: middle; fill: currentColor; }
     
     /* widget youtube*/
-  Producción de dis…
-Anuncios
-Actividad 13 widget…
-
-
-Todo
-Buscar entradas o autor...
-Primero los más antiguos
-
-Jorge Alberto Mena Riezco
-AutorProfesor
-Creado 18 de nov 13:53
-| Publicado 18 de nov 13:53
-
-
-Actividad 13 widget de youtube
-Copia y pega esto en tu HTM:
-
-<style>
+  /* Contenedor general del widget */
   .yt-widget-container {
-    max-width: 850px;
-    margin: 20px auto;
-    font-family: Arial, sans-serif;
+    max-width: 960px;
+    margin: 2rem auto;
+    font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
     background: #181818;
-    padding: 15px;
-    border-radius: 12px;
+    padding: 1.25rem;
+    border-radius: 14px;
     color: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
   }
 
-  /* Reproductor principal responsivo (16:9) */
+  /* Reproductor principal 16:9 */
   .yt-main-player {
     position: relative;
     padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #000;
+    cursor: pointer;
   }
 
   .yt-main-player iframe {
@@ -895,10 +879,50 @@ Copia y pega esto en tu HTM:
     border: 0;
   }
 
-  /* Cuadrícula de los 5 videos */
+  /* Miniatura de portada que se muestra antes de cargar el iframe */
+  .yt-main-poster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-color: #111;
+    transition: opacity 0.25s ease;
+  }
+
+  .yt-main-poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+.yt-main-poster .yt-play-icon {
+    position: relative;
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #18529D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .yt-main-player:hover .yt-play-icon {
+    transform: scale(1.06);
+    background: #ffffff;
+  }
+
+  /* Cuadrícula de miniaturas: 6 columnas en escritorio */
   .yt-thumbnails {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 10px;
     margin-top: 15px;
   }
@@ -908,19 +932,26 @@ Copia y pega esto en tu HTM:
     border-radius: 6px;
     overflow: hidden;
     border: 2px solid transparent;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     background: #252525;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+    font: inherit;
   }
 
-  .yt-thumb-item:hover {
+  .yt-thumb-item:hover,
+  .yt-thumb-item:focus-visible {
     transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    outline: none;
   }
 
   .yt-thumb-item.active {
-    border-color: #ff0000;
+    border-color: #28AD56;
+    box-shadow: 0 0 0 2px rgba(40, 173, 86, 0.35);
   }
-
-  .yt-thumb-item img {
+.yt-thumb-item img {
     width: 100%;
     display: block;
     aspect-ratio: 16 / 9;
@@ -928,20 +959,59 @@ Copia y pega esto en tu HTM:
   }
 
   .yt-thumb-title {
-    font-size: 12px;
-    padding: 6px;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 6px 8px;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #e7e5e4;
   }
 
-  /* Ajuste para celulares */
-  @media (max-width: 600px) {
+  .yt-thumb-region {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #28AD56;
+    padding: 0 8px 6px;
+  }
+
+  /* Ajuste para tablets y celulares */
+  @media (max-width: 900px) {
+    .yt-thumbnails {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .yt-widget-container {
+      padding: 0.9rem;
+    }
+
     .yt-thumbnails {
       grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
-  }   
+
+    .yt-thumb-title {
+      font-size: 10px;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .yt-main-poster .yt-play-icon {
+      width: 58px;
+      height: 58px;
+      font-size: 1.7rem;
+    }
+  }
+    
   </style>
 </head>
 <body>
