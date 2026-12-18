@@ -1263,6 +1263,117 @@
       </div>
     </section>
 
+   <!-- ===== VIDEOS DE YOUTUBE ===== -->
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Videos</span>
+      <h2 class="section-title">Bailes típicos en movimiento</h2>
+      <p class="section-text">
+        Actuaciones del Ballet Folklórico de la Universidad Veracruzana, tutoriales de baile
+        y festividades comunitarias. Haz clic en una miniatura para cargar el video.
+      </p>
+    </div>
+
+    <div class="yt-widget-container" id="ytWidgetVeracruz">
+      <!-- Reproductor principal con carga diferida -->
+      <div class="yt-main-player" id="ytMainPlayer" role="button" tabindex="0" aria-label="Reproducir video seleccionado">
+        <div class="yt-main-poster" id="ytMainPoster">
+          <span class="yt-play-icon" aria-hidden="true">▶</span>
+        </div>
+      </div>
+
+      <!-- Título dinámico del video seleccionado -->
+      <div class="yt-video-info" id="ytVideoInfo">
+        <span class="yt-video-info-label">Video seleccionado</span>
+        <span class="yt-video-info-title" id="ytVideoInfoTitle">Elige una región para comenzar</span>
+      </div>
+
+      <!-- Miniaturas: una muestra por región + tutorial -->
+      <div class="yt-thumbnails" id="ytThumbnails">
+        <!-- La Huasteca -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="3voT-9CpYQg"
+                data-title="Huapango en la Fiesta de Amatlán, Veracruz"
+                aria-label="Ver video: Huapango en la Fiesta de Amatlán, Veracruz">
+          <img src="https://img.youtube.com/vi/3voT-9CpYQg/0.jpg"
+               alt="Miniatura del video Huapango en la Fiesta de Amatlán, Veracruz"
+               loading="lazy" />
+          <span class="yt-thumb-region">La Huasteca</span>
+          <p class="yt-thumb-title">Huapango en Amatlán</p>
+        </button>
+
+        <!-- El Totonacapan -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="U9qA1DRHYOA"
+                data-title="Danza de los Voladores de Papantla (vuelo completo)"
+                aria-label="Ver video: Danza de los Voladores de Papantla, vuelo completo">
+          <img src="https://img.youtube.com/vi/U9qA1DRHYOA/0.jpg"
+               alt="Miniatura del video Danza de los Voladores de Papantla"
+               loading="lazy" />
+          <span class="yt-thumb-region">El Totonacapan</span>
+          <p class="yt-thumb-title">Voladores de Papantla</p>
+        </button>
+
+        <!-- Las Altas Montañas -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="FAcZWkEZHkk"
+                data-title="Zapateado jarocho – Ballet Folklórico de la Universidad Veracruzana"
+                aria-label="Ver video: Zapateado jarocho del Ballet Folklórico de la Universidad Veracruzana">
+          <img src="https://img.youtube.com/vi/FAcZWkEZHkk/0.jpg"
+               alt="Miniatura del video Zapateado jarocho del Ballet Folklórico UV"
+               loading="lazy" />
+          <span class="yt-thumb-region">Las Altas Montañas</span>
+          <p class="yt-thumb-title">Zapateado jarocho (BFUV)</p>
+        </button>
+
+        <!-- El Sotavento -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="IRSlBWf-KCE"
+                data-title="Disfrutando un fandango – Ballet Folklórico de la Universidad Veracruzana"
+                aria-label="Ver video: Disfrutando un fandango del Ballet Folklórico de la Universidad Veracruzana">
+          <img src="https://img.youtube.com/vi/IRSlBWf-KCE/0.jpg"
+               alt="Miniatura del video Disfrutando un fandango del Ballet Folklórico UV"
+               loading="lazy" />
+          <span class="yt-thumb-region">El Sotavento</span>
+          <p class="yt-thumb-title">Fandango jarocho (BFUV)</p>
+        </button>
+
+        <!-- Los Tuxtlas -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="BBp4FAK5E34"
+                data-title="La Bruja – Son jarocho de Los Tuxtlas"
+                aria-label="Ver video: La Bruja, son jarocho de Los Tuxtlas">
+          <img src="https://img.youtube.com/vi/BBp4FAK5E34/0.jpg"
+               alt="Miniatura del video La Bruja, son jarocho de Los Tuxtlas"
+               loading="lazy" />
+          <span class="yt-thumb-region">Los Tuxtlas</span>
+          <p class="yt-thumb-title">La Bruja (son jarocho)</p>
+        </button>
+
+        <!-- Tutorial -->
+        <button class="yt-thumb-item" type="button"
+                data-video-id="rV7-FY94Jjo"
+                data-title="Tutorial de La Bamba – Pasos básicos de son jarocho"
+                aria-label="Ver video: Tutorial de La Bamba, pasos básicos de son jarocho">
+          <img src="https://img.youtube.com/vi/rV7-FY94Jjo/0.jpg"
+               alt="Miniatura del video Tutorial de La Bamba, pasos básicos de son jarocho"
+               loading="lazy" />
+          <span class="yt-thumb-region">Tutorial</span>
+          <p class="yt-thumb-title">Tutorial: La Bamba</p>
+        </button>
+      </div>
+    </div>
+  </div>
+</section> 
+
+
+
+
+
+
+    
+
     <!-- SPOTIFY -->
     <section class="spotify-section">
       <div class="container">
@@ -1397,34 +1508,7 @@
     </iframe>
   </div>
 
-  <!-- Lista de 5 videos -->
-  <div class="yt-thumbnails">
-    <div class="yt-thumb-item active" onclick="cambiarVideo('ID_VIDEO_1', this)">
-      <img src="https://youtube.com" alt="Video 1">
-      <p class="yt-thumb-title">Título del Video 1</p>
-    </div>
-
-    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_2', this)">
-      <img src="https://youtube.com" alt="Video 2">
-      <p class="yt-thumb-title">Título del Video 2</p>
-    </div>
-
-    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_3', this)">
-      <img src="https://youtube.com" alt="Video 3">
-      <p class="yt-thumb-title">Título del Video 3</p>
-    </div>
-
-    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_4', this)">
-      <img src="https://youtube.com" alt="Video 4">
-      <p class="yt-thumb-title">Título del Video 4</p>
-    </div>
-
-    <div class="yt-thumb-item" onclick="cambiarVideo('ID_VIDEO_5', this)">
-      <img src="https://youtube.com" alt="Video 5">
-      <p class="yt-thumb-title">Título del Video 5</p>
-    </div>
-  </div>
-</div>
+  
     
     <!-- FOOTER -->
     <footer class="footer">
